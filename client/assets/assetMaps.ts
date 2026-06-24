@@ -93,7 +93,7 @@ export const cardArtAssets = {
     cardBarterWithTheUnderworld: 'cards/Card PNG Breakdown/Card Art/BarterWithTheUnderworld.jpg',
     cardBeanNeverMisses: 'cards/Card PNG Breakdown/Card Art/BeanNeverMisses.jpg',
     cardBellyFlop: 'cards/Card PNG Breakdown/Card Art/BellyFlop.jpg',
-    cardBerserk: 'cards/Card PNG Breakdown/Card Art/Berserk.jpg',
+    cardBerserk: 'cards/Card PNG Breakdown/Card Art/Berserk.jpg',  // now distinct content
     cardBigLunge: 'cards/Card PNG Breakdown/Card Art/BigLunge.jpg',
     cardBless: 'cards/Card PNG Breakdown/Card Art/Bless.jpg',
     cardBlindingLight: 'cards/Card PNG Breakdown/Card Art/BlindingLight.jpg',
@@ -121,7 +121,7 @@ export const cardArtAssets = {
     cardFlashBang: 'cards/Card PNG Breakdown/Card Art/FlashBang.jpg',
     cardGargantuanGnomeBomb: 'cards/Card PNG Breakdown/Card Art/GargantuanGnomeBomb.jpg',
     cardGlassCannon: 'cards/Card PNG Breakdown/Card Art/GlassCannon.jpg',
-    cardGnomeBomb: 'cards/Card PNG Breakdown/Card Art/GnomeBomb.jpg',
+    cardGnomeBomb: 'cards/Card PNG Breakdown/Card Art/GnomeBomb.jpg',  // now distinct content
     cardHammerThrow: 'cards/Card PNG Breakdown/Card Art/HammerThrow.jpg',
     cardHedgedBet: 'cards/Card PNG Breakdown/Card Art/HedgedBet.jpg',
     cardHelpingHand: 'cards/Card PNG Breakdown/Card Art/HelpingHand.jpg',
@@ -177,14 +177,14 @@ export const cardArtAssets = {
     cardSurpriseAllergy: 'cards/Card PNG Breakdown/Card Art/SurpriseAllergy.jpg',
     cardSweepTheLeg: 'cards/Card PNG Breakdown/Card Art/SweepTheLeg.jpg',
     cardSwissArmyWand: 'cards/Card PNG Breakdown/Card Art/SwissArmyWand.jpg',
-    cardSwordSlash: 'cards/Card PNG Breakdown/Card Art/SwordSlash.jpg',
+    cardSwordSlash: 'cards/Card PNG Breakdown/Card Art/SwordSlash.jpg',  // now distinct content
     cardTheBestDefense: 'cards/Card PNG Breakdown/Card Art/TheBestDefense.jpg',
     cardTheHighwayman: 'cards/Card PNG Breakdown/Card Art/TheHighwayman.jpg',
     cardThereThereLittleBuddy: 'cards/Card PNG Breakdown/Card Art/ThereThereLittleBuddy.jpg',
     cardThrowingKnife: 'cards/Card PNG Breakdown/Card Art/ThrowingKnife.jpg',
     cardTinyBandAid: 'cards/Card PNG Breakdown/Card Art/TinyBandAid.jpg',
     cardTinyKleptomaniac: 'cards/Card PNG Breakdown/Card Art/TinyKleptomaniac.jpg',
-    cardTrance: 'cards/Card PNG Breakdown/Card Art/Trance.jpg',
+    cardTrance: 'cards/Card PNG Breakdown/Card Art/Trance.jpg',  // dedicated (content refreshed to unique this round)
     cardTubularCellWall: 'cards/Card PNG Breakdown/Card Art/TubularCellWall.jpg',
     cardTwistTheKnife: 'cards/Card PNG Breakdown/Card Art/TwistTheKnife.jpg',
     cardValiantJab: 'cards/Card PNG Breakdown/Card Art/ValiantJab.jpg',
@@ -195,7 +195,7 @@ export const cardArtAssets = {
     cardWhiteKnuckledBloodGrip: 'cards/Card PNG Breakdown/Card Art/WhiteKnuckledBloodGrip.jpg',
     cardWishingWell: 'cards/Card PNG Breakdown/Card Art/WishingWell.jpg',
     cardYouGottaStealMoneyToMakeMoney: 'cards/Card PNG Breakdown/Card Art/YouGottaStealMoneyToMakeMoney.jpg',
-    cardZap: 'cards/Card PNG Breakdown/Card Art/Zap.jpg',
+    cardZap: 'cards/Card PNG Breakdown/Card Art/Zap.jpg',  // now distinct content
 
     cardOwnerTokenFrogKnight:
         'cards/Card PNG Breakdown/Card Owner Token/frogKnight.webp',
