@@ -1,42 +1,64 @@
 /* eslint-disable no-console */
-// Drives the *exact* key logic from client/scenes/shared/cards/Card.ts (block norm + basicAttack + upperFirst)
-// + the flat map construction from client/elementsUtil/AssetLoader.ts loadAssetMaps
-// + file existence under public (per resolvePublicDir in non-vercel).
+/**
+ * Thin import-only checker per strategist recommendation and verification plan.
+ * Imports the pure computeCardArtKey + real cardDefinitionsMap + cardArtAssets.
+ * For every CardId:
+ *   - compute key using the helper (exact Card.ts logic)
+ *   - assert key present in cardArtAssets and not pointing to placeholder
+ *   - assert the referenced file exists under public/assets/
+ * Writes full covered/missing list to scratch/card-art-coverage.txt
+ * Exits non-zero on any missing.
+ * This is the exact step 1 of the plan's Verification plan.
+ */
 import fs from 'fs'
 import path from 'path'
-import { upperFirst } from 'lodash'
 import { cardDefinitionsMap } from './rulebook/cardDefinitionsMap'
 import { cardArtAssets } from '../client/assets/assetMaps'
+import { computeCardArtKey } from 'shared/cardArtKey'
+
+const SCRATCH = '/tmp/grok-goal-fdcc49697b0c/implementer'
 
 function main() {
   const ids = Object.keys(cardDefinitionsMap)
-  let missing: string[] = []
-  // simulate AssetLoader flat + add (shipped path)
-  const flat: Record<string, string> = {}
-  Object.assign(flat, cardArtAssets)
-  const added = new Set(Object.keys(flat))
+  const covered: string[] = []
+  const missing: string[] = []
+
   for (const id of ids) {
-    // --- exact computation from Card.ts:110
-    let cardId = id.includes('block') ? 'block' : id
-    const suffix = cardId.indexOf('basicAttack') === 0 ? 'Attack' : upperFirst(cardId)
-    const key = ('card' + suffix) as keyof typeof cardArtAssets
-    const entry = cardArtAssets[key]
-    const isBad = !entry || entry.includes('placeholder') || !added.has(key)
-    if (isBad) missing.push(id)
-    if (entry) {
-      // resolve like public/ in non-vercel or staged bundled
-      const full = path.join('public/assets', entry)
-      if (!fs.existsSync(full)) {
-        console.error('MISSING FILE for', key, entry)
-        process.exit(1)
-      }
+    const key = computeCardArtKey(id)
+    const entry = (cardArtAssets as any)[key]
+    const isPlaceholder = !entry || typeof entry !== 'string' || entry.includes('placeholder')
+    const rel = entry as string
+    const full = path.join('public/assets', rel)
+    const fileOk = typeof rel === 'string' && fs.existsSync(full)
+
+    if (!isPlaceholder && fileOk) {
+      covered.push(`${id} -> ${key}`)
+    } else {
+      missing.push(`${id} -> ${key}${isPlaceholder ? ' (missing-or-placeholder-entry)' : ''}${!fileOk ? ' (file-missing)' : ''}`)
     }
   }
-  console.log('verifyCardArt: total=' + ids.length + ' missing=' + missing.length)
+
+  const out = path.join(SCRATCH, 'card-art-coverage.txt')
+  const report = [
+    'CARD ART COVERAGE REPORT',
+    `Total CardIds: ${ids.length}`,
+    `Covered (non-placeholder + file exists): ${covered.length}`,
+    `Missing: ${missing.length}`,
+    '',
+    'COVERED:',
+    ...covered,
+    '',
+    'MISSING:',
+    ...missing,
+    '',
+    missing.length === 0 ? 'SUCCESS: 0 missing' : 'FAIL'
+  ].join('\n')
+
+  fs.writeFileSync(out, report)
+  console.log(report)
   if (missing.length > 0) {
-    console.error('Missing art for:', missing)
     process.exit(1)
   }
-  console.log('verifyCardArt: OK, all cards have dedicated non-placeholder art + files exist (loader map + Card key logic exercised) [post-gapfix]')
 }
+
 main()

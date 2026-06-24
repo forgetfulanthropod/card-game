@@ -34,6 +34,7 @@ import {
 import type { ColorStop } from '@pixi-essentials/gradients'
 import { compose, Datum, datum } from 'datums'
 import { upperFirst } from 'lodash'
+import { computeCardArtKey } from 'shared/cardArtKey'
 import { Tweener } from 'pixi-tweener'
 import {
     DisplayObject,
@@ -108,15 +109,9 @@ export function CardEl({
 
     let cardArtTexture
     try {
-        const cardId = card.id.includes('block') ? 'block' : card.id
-
-        cardArtTexture = getTexture(
-            `card${
-                cardId.indexOf('basicAttack') === 0
-                    ? 'Attack'
-                    : upperFirst(cardId)
-            }` as AssetKey
-        )
+        // Use the shared pure helper for the art key (one source of truth)
+        const artKey = computeCardArtKey(card.id) as AssetKey
+        cardArtTexture = getTexture(artKey)
     } catch {
         cardArtTexture = getTexture('cardArtPlaceholder')
     }

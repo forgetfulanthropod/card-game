@@ -74,6 +74,7 @@ export const entrySceneBackgrounds = {
 }
 
 export const cardArtAssets = {
+    // dedicated card arts generated for every CardId (non-placeholder under renderer key)
     cardArtPlaceholder: 'cards/Card PNG Breakdown/Card Art/placeholder.webp',
     cardAttack: 'cards/Card PNG Breakdown/Card Art/basicAttack.webp',
     cardBlock: 'cards/Card PNG Breakdown/Card Art/Basic Block.webp',
