@@ -7,4 +7,4 @@ export * from './NetworkEvent'
 export * from './constants'
 export * from './code'
 export * from './auth'
-export { computeCardArtKey } from './cardArtKey'
+export { computeCardArtKey } from './cardArtKey'  // re-export for client + game (single source)

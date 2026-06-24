@@ -34,7 +34,7 @@ import {
 import type { ColorStop } from '@pixi-essentials/gradients'
 import { compose, Datum, datum } from 'datums'
 import { upperFirst } from 'lodash'
-import { computeCardArtKey } from 'shared/cardArtKey'
+import { computeCardArtKey } from 'shared/cardArtKey'  // single source for art key computation
 import { Tweener } from 'pixi-tweener'
 import {
     DisplayObject,
@@ -109,7 +109,7 @@ export function CardEl({
 
     let cardArtTexture
     try {
-        // Use the shared pure helper for the art key (one source of truth)
+        // Use the shared pure helper for the art key (one source of truth, exact Card.ts logic)
         const artKey = computeCardArtKey(card.id) as AssetKey
         cardArtTexture = getTexture(artKey)
     } catch {

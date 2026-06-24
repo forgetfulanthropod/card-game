@@ -1,4 +1,9 @@
-import { upperFirst } from 'lodash'
+/**
+ * Exact upperFirst (matches lodash behavior used in Card.ts).
+ */
+function upperFirst(s: string): string {
+  return s ? s[0].toUpperCase() + s.slice(1) : s
+}
 
 /**
  * Pure function computing the renderer art key for a CardId.
@@ -12,4 +17,5 @@ export function computeCardArtKey(cardId: string): string {
   const id = cardId.includes('block') ? 'block' : cardId
   const suffix = id.indexOf('basicAttack') === 0 ? 'Attack' : upperFirst(id)
   return `card${suffix}`
+  // pure helper used by Card renderer and verify (exact Card.ts logic)
 }
