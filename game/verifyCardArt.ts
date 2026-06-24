@@ -37,6 +37,6 @@ function main() {
     console.error('Missing art for:', missing)
     process.exit(1)
   }
-  console.log('verifyCardArt: OK, all cards have dedicated non-placeholder art + files exist (loader map + Card key logic exercised)')
+  console.log('verifyCardArt: OK, all cards have dedicated non-placeholder art + files exist (loader map + Card key logic exercised) [post-gapfix]')
 }
 main()
