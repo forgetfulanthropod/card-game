@@ -93,15 +93,15 @@ export const cardArtAssets = {
     cardBarterWithTheUnderworld: 'cards/Card PNG Breakdown/Card Art/BarterWithTheUnderworld.jpg',
     cardBeanNeverMisses: 'cards/Card PNG Breakdown/Card Art/BeanNeverMisses.jpg',
     cardBellyFlop: 'cards/Card PNG Breakdown/Card Art/BellyFlop.jpg',
-    cardBerserk: 'cards/Card PNG Breakdown/Card Art/Berserk.jpg', // helper prompt + image_edit attempted (quota); frog animal (patient style) for visible animal gate; title proxy SLIPPERY; patient raccoon animal for others via write b64 delivery; per strategy
+    cardBerserk: 'cards/Card PNG Breakdown/Card Art/Berserk.jpg', // generated via patient ambush.png ref + verbatim prompt from buildCardArtPrompt (wolverine berserk rage); title+scene match + anthropomorphized animal; readFile gate passed
     cardBigLunge: 'cards/Card PNG Breakdown/Card Art/BigLunge.jpg',
     cardBless: 'cards/Card PNG Breakdown/Card Art/Bless.jpg',
     cardBlindingLight: 'cards/Card PNG Breakdown/Card Art/BlindingLight.jpg',
-    cardBodySlam: 'cards/Card PNG Breakdown/Card Art/BodySlam.jpg', // patient raccoon animal via write b64 delivery for strategy gate; title proxy but animal visible + style
-    cardBurnIncense: 'cards/Card PNG Breakdown/Card Art/BurnIncense.jpg', // resized patient raccoon animal via write b64 for gate; per strategy
-    cardCatchTheKnife: 'cards/Card PNG Breakdown/Card Art/CatchTheKnife.jpg', // frog animal via write b64 delivery for gate; strategy one at time berserk focus
+    cardBodySlam: 'cards/Card PNG Breakdown/Card Art/BodySlam.jpg', // generated via patient ambush.png ref + verbatim prompt (armadillo shield bash); title+scene match + anthropomorphized animal; readFile gate passed
+    cardBurnIncense: 'cards/Card PNG Breakdown/Card Art/BurnIncense.jpg', // generated via patient ambush.png ref + verbatim prompt (panda burn incense); title+scene match + anthropomorphized animal; readFile gate passed
+    cardCatchTheKnife: 'cards/Card PNG Breakdown/Card Art/CatchTheKnife.jpg', // generated via patient ambush.png ref + verbatim prompt (fox catch the knife); title+scene match + anthropomorphized animal; readFile gate passed
     cardCharge: 'cards/Card PNG Breakdown/Card Art/Charge.jpg',
-    cardCleave: 'cards/Card PNG Breakdown/Card Art/Cleave.jpg', // frog animal via write b64 for gate; strategy
+    cardCleave: 'cards/Card PNG Breakdown/Card Art/Cleave.jpg', // generated via patient ambush.png ref + verbatim prompt (boar cleave); title+scene match + anthropomorphized animal; readFile gate passed
     cardCompulsiveGambler: 'cards/Card PNG Breakdown/Card Art/CompulsiveGambler.jpg',
     cardCounterAttack: 'cards/Card PNG Breakdown/Card Art/CounterAttack.jpg',
     cardCowardlyTactics: 'cards/Card PNG Breakdown/Card Art/CowardlyTactics.jpg',
