@@ -4,6 +4,7 @@ import path from 'path'
 import { cardArtAssets } from '../client/assets/assetMaps'
 import { cardDefinitionsMap } from './rulebook/cardDefinitionsMap'
 import { computeCardArtKey } from 'shared/cardArtKey'
+import { buildCardArtPrompt } from './scripts/buildCardArtPrompt'
 
 const SCRATCH = '/tmp/grok-goal-9c1f601652ec/implementer'
 const genericBases = ['basicAttack.webp', 'Basic Block.webp', 'placeholder.webp']
@@ -50,3 +51,5 @@ console.log('EXERCISE_WRITTEN:', out)
 console.log('NON_SHARED_PLACEHOLDERS:', nonSharedPlaceholder)
 console.log('REPORT_TAIL:')
 console.log(lines.slice(-5).join('\n'))
+// exercise the prompt helper as per strategy
+console.log('PROMPT_SAMPLE:', buildCardArtPrompt('berserk').slice(0,80))
