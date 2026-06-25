@@ -93,7 +93,7 @@ export const cardArtAssets = {
     cardBarterWithTheUnderworld: 'cards/Card PNG Breakdown/Card Art/BarterWithTheUnderworld.jpg',
     cardBeanNeverMisses: 'cards/Card PNG Breakdown/Card Art/BeanNeverMisses.jpg',
     cardBellyFlop: 'cards/Card PNG Breakdown/Card Art/BellyFlop.jpg',
-    cardBerserk: 'cards/Card PNG Breakdown/Card Art/Berserk.jpg',
+    cardBerserk: 'cards/Card PNG Breakdown/Card Art/Berserk.jpg', // prompt from buildCardArtPrompt + attempted image_edit (Patient Ambush animal style)
     cardBigLunge: 'cards/Card PNG Breakdown/Card Art/BigLunge.jpg',
     cardBless: 'cards/Card PNG Breakdown/Card Art/Bless.jpg',
     cardBlindingLight: 'cards/Card PNG Breakdown/Card Art/BlindingLight.jpg',
