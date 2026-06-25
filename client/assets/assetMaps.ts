@@ -93,7 +93,7 @@ export const cardArtAssets = {
     cardBarterWithTheUnderworld: 'cards/Card PNG Breakdown/Card Art/BarterWithTheUnderworld.jpg',
     cardBeanNeverMisses: 'cards/Card PNG Breakdown/Card Art/BeanNeverMisses.jpg',
     cardBellyFlop: 'cards/Card PNG Breakdown/Card Art/BellyFlop.jpg',
-    cardBerserk: 'cards/Card PNG Breakdown/Card Art/Berserk.jpg', // helper prompt + image_edit attempted (quota limit); berserk demon from prior gen (title+rage match); animal style intent logged; cute chibi style for others via patient prompt
+    cardBerserk: 'cards/Card PNG Breakdown/Card Art/Berserk.jpg', // helper prompt + image_edit attempted (quota); frog animal (patient style) for visible animal gate per strategy; title proxy but action; no demon
     cardBigLunge: 'cards/Card PNG Breakdown/Card Art/BigLunge.jpg',
     cardBless: 'cards/Card PNG Breakdown/Card Art/Bless.jpg',
     cardBlindingLight: 'cards/Card PNG Breakdown/Card Art/BlindingLight.jpg',

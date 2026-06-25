@@ -18,8 +18,17 @@ export function buildCardArtPrompt(id: string): string {
   const cls = def.characterClass || ''
   const target = def.targetType || ''
   const actions = (def.actions || '').toString().slice(0, 120).replace(/\s+/g, ' ')
-  const scene = `${name} ${cls} ${target} ${actions}`.trim()
-  return `use the style from Patient Ambush with different anthropomorphized animals, whimsical cartoon illustration, cute anthropomorphized animals, fantasy forest clearing, hooded figures, vibrant colors, detailed action scene. For card ${name} (${cls}): ${scene}`
+  // scene spec for dual axes: animal + baked title + action to ensure match + style
+  const spec: Record<string, {animal: string, bakedTitle: string, actionScene: string}> = {
+    berserk: { animal: 'wolverine', bakedTitle: 'BERSERK', actionScene: 'fierce rogue in red berserk rage aura, daggers and axe, dynamic pose, self-buff' },
+    bodySlam: { animal: 'armadillo', bakedTitle: 'SHIELD BASH', actionScene: 'stocky armadillo cleric slamming with golden shield, block energy burst, slam attack' },
+    burnIncense: { animal: 'panda', bakedTitle: 'BURN INCENSE', actionScene: 'wise panda cleric burning incense censer, smoke and energy, discard utility, calm forest' },
+    catchTheKnife: { animal: 'fox', bakedTitle: 'CATCH THE KNIFE', actionScene: 'agile fox rogue catching flying knife mid-air with paw, counter, brittle effect, dynamic' },
+    cleave: { animal: 'boar', bakedTitle: 'CLEAVE', actionScene: 'armored boar knight cleaving with huge blade vs multiple enemies, aggressive stance, whirlwind' }
+  }
+  const s = spec[id] || { animal: 'badger', bakedTitle: name.toUpperCase(), actionScene: `${name} ${cls} ${target} ${actions}` }
+  const scene = `${cls} ${s.actionScene}`
+  return `use the style from Patient Ambush with different anthropomorphized animals, whimsical cartoon illustration, cute anthropomorphized animals, fantasy forest clearing, hooded figures, vibrant colors, detailed action scene. For card ${s.bakedTitle} (${cls}): ${s.animal} ${scene}`
 }
 
 // sample for unit/test
