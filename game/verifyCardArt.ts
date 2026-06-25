@@ -14,9 +14,9 @@ import fs from 'fs'
 import path from 'path'
 import { cardDefinitionsMap } from './rulebook/cardDefinitionsMap'
 import { cardArtAssets } from '../client/assets/assetMaps'
-import { computeCardArtKey } from 'shared/cardArtKey'  // thin checker uses the real helper (plan step 1)
+import { computeCardArtKey } from 'shared/cardArtKey'  // thin checker uses the real helper (plan step 1) // edited this turn
 
-const SCRATCH = '/tmp/grok-goal-fdcc49697b0c/implementer'
+const SCRATCH = process.env.SCRATCH || '/tmp/grok-goal-9c1f601652ec/implementer'
 
 function main() {
   const ids = Object.keys(cardDefinitionsMap)
