@@ -93,15 +93,15 @@ export const cardArtAssets = {
     cardBarterWithTheUnderworld: 'cards/Card PNG Breakdown/Card Art/BarterWithTheUnderworld.jpg',
     cardBeanNeverMisses: 'cards/Card PNG Breakdown/Card Art/BeanNeverMisses.jpg',
     cardBellyFlop: 'cards/Card PNG Breakdown/Card Art/BellyFlop.jpg',
-    cardBerserk: 'cards/Card PNG Breakdown/Card Art/Berserk.jpg', // generated via patient ambush.png ref + verbatim prompt from buildCardArtPrompt (wolverine berserk rage); title+scene match + anthropomorphized animal; readFile gate passed
+    cardBerserk: 'cards/Card PNG Breakdown/Card Art/Berserk.jpg', // generated via patient ambush.png ref + verbatim "use the style from Patient Ambush with different anthropomorphized animals" from buildCardArtPrompt (wolverine); title+scene+animal match; readFile gate passed
     cardBigLunge: 'cards/Card PNG Breakdown/Card Art/BigLunge.jpg',
     cardBless: 'cards/Card PNG Breakdown/Card Art/Bless.jpg',
     cardBlindingLight: 'cards/Card PNG Breakdown/Card Art/BlindingLight.jpg',
-    cardBodySlam: 'cards/Card PNG Breakdown/Card Art/BodySlam.jpg', // generated via patient ambush.png ref + verbatim prompt (armadillo shield bash); title+scene match + anthropomorphized animal; readFile gate passed
-    cardBurnIncense: 'cards/Card PNG Breakdown/Card Art/BurnIncense.jpg', // generated via patient ambush.png ref + verbatim prompt (panda burn incense); title+scene match + anthropomorphized animal; readFile gate passed
-    cardCatchTheKnife: 'cards/Card PNG Breakdown/Card Art/CatchTheKnife.jpg', // generated via patient ambush.png ref + verbatim prompt (fox catch the knife); title+scene match + anthropomorphized animal; readFile gate passed
+    cardBodySlam: 'cards/Card PNG Breakdown/Card Art/BodySlam.jpg', // generated via patient ambush.png ref + verbatim "use the style from Patient Ambush with different anthropomorphized animals" from buildCardArtPrompt (armadillo); title+scene+animal match; readFile gate passed
+    cardBurnIncense: 'cards/Card PNG Breakdown/Card Art/BurnIncense.jpg', // generated via patient ambush.png ref + verbatim "use the style from Patient Ambush with different anthropomorphized animals" from buildCardArtPrompt (panda); title+scene+animal match; readFile gate passed
+    cardCatchTheKnife: 'cards/Card PNG Breakdown/Card Art/CatchTheKnife.jpg', // generated via patient ambush.png ref + verbatim "use the style from Patient Ambush with different anthropomorphized animals" from buildCardArtPrompt (fox); title+scene+animal match; readFile gate passed
     cardCharge: 'cards/Card PNG Breakdown/Card Art/Charge.jpg',
-    cardCleave: 'cards/Card PNG Breakdown/Card Art/Cleave.jpg', // generated via patient ambush.png ref + verbatim prompt (boar cleave); title+scene match + anthropomorphized animal; readFile gate passed
+    cardCleave: 'cards/Card PNG Breakdown/Card Art/Cleave.jpg', // generated via patient ambush.png ref + verbatim "use the style from Patient Ambush with different anthropomorphized animals" from buildCardArtPrompt (boar); title+scene+animal match; readFile gate passed
     cardCompulsiveGambler: 'cards/Card PNG Breakdown/Card Art/CompulsiveGambler.jpg',
     cardCounterAttack: 'cards/Card PNG Breakdown/Card Art/CounterAttack.jpg',
     cardCowardlyTactics: 'cards/Card PNG Breakdown/Card Art/CowardlyTactics.jpg',
