@@ -79,11 +79,11 @@ export function TopMenu(props: { onStart?: (mode: string) => void }) {
     }
 
     return (
-        <div className='flex flex-wrap gap-3 p-3 items-center justify-center'>
-            <PrimaryButton text='Daily' onClick={() => void startMode('daily')} size='large' type='primary' />
-            <PrimaryButton text='Worlds' onClick={() => void startMode('worlds')} size='large' type='primary' />
-            <PrimaryButton text='PVP' onClick={() => void startMode('pvp')} size='large' type='primary' />
-            <PrimaryButton text='Marketplace' onClick={() => void startMode('marketplace')} size='large' type='primary' />
+        <div className='flex flex-wrap gap-3 p-3 items-center justify-center' data-testid='main-menu'>
+            <PrimaryButton text='Daily' onClick={() => void startMode('daily')} size='large' type='primary' data-testid='main-menu-daily' />
+            <PrimaryButton text='Worlds' onClick={() => void startMode('worlds')} size='large' type='primary' data-testid='main-menu-worlds' />
+            <PrimaryButton text='PVP' onClick={() => void startMode('pvp')} size='large' type='primary' data-testid='main-menu-pvp' />
+            <PrimaryButton text='Marketplace' onClick={() => void startMode('marketplace')} size='large' type='primary' data-testid='main-menu-marketplace' />
         </div>
     )
 }

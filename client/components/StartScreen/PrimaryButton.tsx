@@ -9,6 +9,8 @@ export const PrimaryButton = (props: {
     onClick?: (...args: any) => unknown
     isLoading?: boolean
     disabled?: boolean
+    /** Stable selector for e2e (playwrong / playwright) */
+    'data-testid'?: string
 }) => {
     const colorClass =
         props.type === 'primary'
@@ -33,6 +35,7 @@ export const PrimaryButton = (props: {
     return <button
         onClick={props.onClick}
         disabled={props.disabled || props.isLoading}
+        data-testid={props['data-testid']}
         className={`w-full text-white shadow-3xl hover:scale-105 transition rounded-3xl whitespace-nowrap ${colorClass} ${sizeClass} filter hover:brightness-95 flex justify-center disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed`}
     >
         {props.isLoading ? (

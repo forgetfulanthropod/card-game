@@ -13,6 +13,7 @@
     "scripts": {
         "CI": "bash run CI",
         "test:e2e": "playwright test",
+        "test:e2e:playwrong": "bash e2e/run_main_menu.sh",
         "test:core": "RUN_TESTS=yes npx esbuild-runner game/testCoreLoop.ts",
         "test:full": "RUN_TESTS=yes npx esbuild-runner game/runTests.ts",
         "dev": "bash run dev",

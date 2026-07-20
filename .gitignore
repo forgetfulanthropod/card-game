@@ -38,6 +38,11 @@ artifacts
 cache
 .vercel
 yarn.lock
+
+# playwrong e2e local env
+e2e/.venv/
+e2e/.run-logs/
+pw-user/
 yarn-error.log
 
 game/leveldb/
