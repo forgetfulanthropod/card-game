@@ -1,17 +1,33 @@
 {
   "version": 2,
   "framework": null,
-  "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm run build && cp -f builds/server.js vercel-server.js && node scripts/rename-for-vercel.mjs rename && node scripts/stage-vercel-public.mjs && node scripts/inject-vercel-func-public.mjs && node scripts/rename-for-vercel.mjs restore",
+  "installCommand": "corepack enable && pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm run build && cp -f builds/server.js vercel-server.js",
+  "outputDirectory": "public",
   "functions": {
     "api/index.ts": {
-      "includeFiles": "api/bundled-public/**/*",
-      "excludeFiles": "builds/**",
-      "maxDuration": 60
+      "maxDuration": 60,
+      "memory": 1024,
+      "includeFiles": "vercel-server.js"
     }
   },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/api" }
+    { "source": "/api", "destination": "/api" },
+    { "source": "/media-proxy/(.*)", "destination": "/api" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/(dailyship\\.js|styles\\.css|index\\.html)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    }
   ],
   "env": {
     "IS_PRODUCTION": "true",

@@ -71,11 +71,12 @@ app.use('/media-proxy', async (req, res) => {
     }
 })
 
-// serve static (dev + production on Vercel)
-// Use resolvePublicDir so that in Vercel the staged colocated public/ is used.
+// Serve static assets from disk when present (local + optional Vercel fallback).
+// On Vercel primary static serving is via CDN (vercel.json outputDirectory=public);
+// the serverless package no longer embeds 200MB+ of assets, which broke deploys.
 if (DEV_STATIC_ASSETS) {
     const publicDir = resolvePublicDir()
-    const mount = fs.existsSync(publicDir) || !!process.env.VERCEL
+    const mount = fs.existsSync(publicDir)
     if (mount) {
       const assetsDir = path.join(publicDir, 'assets')
       app.use(
@@ -98,6 +99,8 @@ if (DEV_STATIC_ASSETS) {
               },
           })
       )
+    } else if (process.env.VERCEL) {
+      logger.info('Vercel: no colocated public dir; static served by CDN (outputDirectory)')
     }
 }
 
