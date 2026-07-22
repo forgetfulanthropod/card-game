@@ -1,4 +1,4 @@
-# Keep deploy uploads lean; build runs on Vercel and regenerates artifacts.
+# Reduce upload size — Vercel deploys fail when the package is too large.
 android
 .android
 builds
@@ -6,18 +6,28 @@ leveldb
 game/leveldb
 server/leveldb
 server/kaiju_db.acebase
+server/data
 pw-user
 test-results
 tools
 e2e
 __MACOSX
-node_modules
 .git
-*.log
-server.log
-game/server.log
 .grok
 tmp
 **/*.ldb
+**/*.log
 api/bundled-public
-public/assets/old
+# source maps / heavy non-runtime
+**/*.map
+public/**/*.map
+# large optional media (use CDN / keep off serverless package)
+public/assets/hex map/**
+public/assets/backgrounds/*.mp4
+public/assets/music/**/*old*
+public/assets/music/**/(old)*
+public/assets/old/**
+# local-only / IDE
+.idea
+.vscode
+node_modules

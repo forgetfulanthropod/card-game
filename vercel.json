@@ -1,13 +1,11 @@
 {
   "version": 2,
-  "framework": null,
-  "installCommand": "corepack enable && pnpm install --frozen-lockfile",
+  "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm run build && cp -f builds/server.js vercel-server.js",
   "outputDirectory": "public",
   "functions": {
     "api/index.ts": {
       "maxDuration": 60,
-      "memory": 1024,
       "includeFiles": "vercel-server.js"
     }
   },
@@ -21,16 +19,6 @@
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400" }
       ]
-    },
-    {
-      "source": "/(dailyship\\.js|styles\\.css|index\\.html)",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
-      ]
     }
-  ],
-  "env": {
-    "IS_PRODUCTION": "true",
-    "NODE_ENV": "production"
-  }
+  ]
 }

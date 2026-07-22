@@ -1,14 +1,18 @@
 name: deploy on digitalocean
-on: [push, delete, workflow_dispatch]
+# Opt-in only: requires SSH_HOST + SSH_PRIVATE_KEY secrets (legacy DO path).
+# Disabled on automatic push so it does not red-flag the default branch when
+# secrets are missing. Vercel is the primary deploy path.
+on:
+  workflow_dispatch:
 jobs:
-    build:
-        name: Build
-        runs-on: ubuntu-latest
-        steps:
-            - name: executing remote ssh commands using password
-              uses: appleboy/ssh-action@master
-              with:
-                  host: ${{ secrets.SSH_HOST }}
-                  username: root
-                  key: ${{ secrets.SSH_PRIVATE_KEY }}
-                  script: /root/kaiju-router/logify.sh /root/kaiju-router/job.sh /root/kaiju-router/log.log
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: executing remote ssh commands using password
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: root
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: /root/kaiju-router/logify.sh /root/kaiju-router/job.sh /root/kaiju-router/log.log
