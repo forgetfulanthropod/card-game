@@ -1,5 +1,7 @@
 import { Assets } from 'pixi.js'
+import { AdjustmentFilter } from 'pixi-filters'
 import type { CharacterId, CharacterMeta, CharacterUid } from 'shared'
+import { sharedCastEnemyTint } from 'shared'
 import { getValidSpineAssetName } from '@/assets'
 import { hoveredCharacterUid } from '@/util'
 import {
@@ -139,7 +141,10 @@ export function MainCharacterAnimation({
         root.x -= root.width * 0.36
     }
 
-    // if (centerX) root.x -= ((characterMeta.isPc ? 1 : -1) * root.width) / 2
+    const tint = sharedCastEnemyTint(characterMeta.id, characterMeta.isPc, characterMeta.uid)
+    if (tint) {
+        addFilterTo(root, new AdjustmentFilter(tint))
+    }
 
     return root
 

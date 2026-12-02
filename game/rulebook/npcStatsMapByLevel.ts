@@ -3,8 +3,10 @@ import type {
     NpcCommandId,
     NpcStatsMapByLevel,
 } from 'shared'
+import { playerCharacterEnemyStats } from './playerCharacterEnemyStats'
 
 export const npcStatsMapByLevel: NpcStatsMapByLevel = {
+    ...playerCharacterEnemyStats,
     skeletonWarrior: {
         // 1: { level: '1', wisdom: 0, constitution: 18, strength: 4, defense: 7, moves: ['swordWack', null, null, 'block', null] },
         1: { level: '1', magic: 0, constitution: 19, strength: 10, defense: 7, moves: ['swordWack', 'rustyPokeLow', 'jab', 'strike', 'jab'] },

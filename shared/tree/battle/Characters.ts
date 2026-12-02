@@ -74,11 +74,60 @@ export type PlayerCharacterId =
     | 'warhog'
     | 'wimpyGuard'
 
+/** Runtime list. The check below fails the build if it drifts from PlayerCharacterId. */
+export const PLAYER_CHARACTER_IDS = [
+    'bloatDemon',
+    'bogSpirit',
+    'bookle',
+    'bumbit',
+    'frogKnight',
+    'frogWizard',
+    'gnomeHooligan',
+    'goblinDragon',
+    'greenJester',
+    'jerry',
+    'lichLord',
+    'matchaGelatinCube',
+    'mushroomFarmer',
+    'notoriousBean',
+    'orcWarrior',
+    'penguinKnight',
+    'skeletonWarrior',
+    'snacky',
+    'theHatefly',
+    'trioOfFools',
+    'warhog',
+    'wimpyGuard',
+] as const
+
+type _MissingPlayerId = Exclude<PlayerCharacterId, (typeof PLAYER_CHARACTER_IDS)[number]>
+const _playerIdsCovered: [_MissingPlayerId] extends [never] ? true : never = true
+void _playerIdsCovered
+
+/** Enemy copy of a player spine. Null when this actor is the player's own. */
+export function sharedCastEnemyTint(
+    id: string,
+    isPc: boolean,
+    uid: string
+): { red: number; green: number; blue: number; saturation: number } | null {
+    if (isPc) return null
+    if (!(PLAYER_CHARACTER_IDS as readonly string[]).includes(id)) return null
+    let h = 0
+    for (let i = 0; i < uid.length; i++) h = (h * 33 + uid.charCodeAt(i)) >>> 0
+    return {
+        red: 1.4 + (h % 4) * 0.2,
+        green: 0.45 + ((h >>> 3) % 4) * 0.08,
+        blue: 0.35 + ((h >>> 6) % 4) * 0.1,
+        saturation: 0.15,
+    }
+}
+
 /**
  * to make a player character with same Id, just copy the ID over,
  * duplicate iDs are ok, so vice versa too!
  */
 export type NonPlayerCharacterId =
+    | PlayerCharacterId
     | 'bosshogJurgen'
     | 'brimboneSkeleton'
     | 'cultist'
